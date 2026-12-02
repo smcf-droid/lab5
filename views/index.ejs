@@ -1,0 +1,45 @@
+<body class="bg-dark text-light">
+
+<%- include("partials/header.ejs") %>
+<main class="container py-4">
+
+ <h1> Quote Finder </h1>
+
+   <form action="/searchByKeyword" class="form-control mb-2" type="text" name="keyword">
+     Keyword: 
+     <input class = "form-control" type="text" name="keyword">
+     <button class="btn btn-primary">Search by Keyword</button>
+   </form>
+   <br>
+   <form action="/searchByAuthor" class="form-select mb-2" name="authorId">
+     <select name="authorId">
+       <% for (author of authors) { %>
+         <option value="<%= author.authorId %>">
+            <%= author.firstName %> <%= author.lastName %>
+        </option>
+       <% } %>
+     </select>
+     <button class="btn btn-primary">Search by Author</button>
+   </form>
+   <form action="/searchByCategory" class="form-select mb-2" name="authorId">
+     <select name="category">
+       <% for (category of categories) { %>
+         <option value="<%= category.category %>">
+            <%= category.category %>
+        </option>
+       <% } %>
+     </select>
+     <button class="btn btn-primary">Search by Category</button>
+   </form>
+   <form action="/searchByLikes" class="form-control mb-2" type="text" name="keyword">
+        <input class="form-control" type="number" name="minLikes" placeholder="Enter minimum number of likes">
+        <input class="form-control" type="number" name="maxLikes" placeholder="Enter maximum number of likes">
+        <button class="btn btn-primary">Search by Likes</button>
+   </form>
+
+
+</main>   
+
+<%- include("partials/footer.ejs") %>
+
+</body>
